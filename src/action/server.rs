@@ -52,6 +52,9 @@ use crate::qos::iron::*;
 #[cfg(feature = "jazzy")]
 use crate::qos::jazzy::*;
 
+#[cfg(feature = "lyrical")]
+use crate::qos::lyrical::*;
+
 use super::GoalEvent;
 use super::{handle::GoalHandle, GetResultServiceRequest, GoalStatus, SendGoalServiceRequest};
 

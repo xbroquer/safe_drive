@@ -72,6 +72,20 @@ pub use jazzy::{
 #[cfg(feature = "jazzy")]
 pub type size_t = usize;
 
+#[cfg(feature = "lyrical")]
+#[allow(unused_imports)]
+mod lyrical;
+
+#[cfg(feature = "lyrical")]
+pub(crate) use lyrical::*;
+#[cfg(feature = "lyrical")]
+pub use lyrical::{
+    rosidl_action_type_support_t, rosidl_message_type_support_t, rosidl_service_type_support_t,
+};
+
+#[cfg(feature = "lyrical")]
+pub type size_t = usize;
+
 use crate::{
     error::{action_ret_val_to_err, ret_val_to_err, RCLActionResult, RCLError, RCLResult},
     parameter::Value,

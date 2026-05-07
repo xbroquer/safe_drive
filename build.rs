@@ -36,8 +36,11 @@ fn main() {
     println!("cargo:rustc-link-lib=rosidl_runtime_c");
 
     if !cfg!(target_os = "windows") {
-        println!("cargo:rustc-link-lib=actionlib_msgs__rosidl_typesupport_c");
-        println!("cargo:rustc-link-lib=actionlib_msgs__rosidl_generator_c");
+        let distro_for_link = std::env::var("ROS_DISTRO").unwrap_or_default();
+        if distro_for_link == "humble" {
+            println!("cargo:rustc-link-lib=actionlib_msgs__rosidl_typesupport_c");
+            println!("cargo:rustc-link-lib=actionlib_msgs__rosidl_generator_c");
+        }
         println!("cargo:rustc-link-lib=action_msgs__rosidl_typesupport_c");
         println!("cargo:rustc-link-lib=action_msgs__rosidl_generator_c");
         println!("cargo:rustc-link-lib=builtin_interfaces__rosidl_typesupport_c");
@@ -103,12 +106,13 @@ fn main() {
         .and_then(|v| v.into_string().ok())
         .unwrap_or("".to_string())
     {
-        "jazzy" => {
+        "jazzy" | "kilted" | "lyrical" => {
             println!("cargo:rustc-link-lib=service_msgs__rosidl_typesupport_c");
             println!("cargo:rustc-link-lib=service_msgs__rosidl_generator_c");
             println!("cargo:rustc-link-lib=type_description_interfaces__rosidl_typesupport_c");
             println!("cargo:rustc-link-lib=type_description_interfaces__rosidl_generator_c");
-            println!("cargo:rustc-cfg=feature=\"jazzy\"");
+            let feature = std::env::var("ROS_DISTRO").unwrap_or_default();
+            println!("cargo:rustc-cfg=feature=\"{feature}\"");
         }
         "iron" => {
             println!("cargo:rustc-link-lib=service_msgs__rosidl_typesupport_c");

@@ -11,3 +11,6 @@ pub use super::iron::*;
 
 #[cfg(feature = "jazzy")]
 pub use super::jazzy::*;
+
+#[cfg(feature = "lyrical")]
+pub use super::lyrical::*;

@@ -12,6 +12,9 @@ pub mod iron;
 #[cfg(feature = "jazzy")]
 pub mod jazzy;
 
+#[cfg(feature = "lyrical")]
+pub mod lyrical;
+
 pub mod policy;
 
 // pub mod policy;
@@ -204,7 +207,7 @@ impl From<&Profile> for rcl::rmw_qos_profile_t {
         }
     }
 
-    #[cfg(any(feature = "humble", feature = "iron", feature = "jazzy"))]
+    #[cfg(any(feature = "humble", feature = "iron", feature = "jazzy", feature = "lyrical"))]
     fn from(qos: &Profile) -> Self {
         rcl::rmw_qos_profile_t {
             history: ToPrimitive::to_u32(&qos.history)

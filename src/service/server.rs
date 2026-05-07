@@ -122,7 +122,7 @@ impl Drop for ServerData {
     }
 }
 
-#[cfg(any(feature = "iron", feature = "jazzy"))]
+#[cfg(any(feature = "iron", feature = "jazzy", feature = "lyrical"))]
 pub enum RCLServiceIntrospection {
     RCLServiceIntrospectionOff,
     RCLServiceIntrospectionMetadata,

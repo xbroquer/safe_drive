@@ -28,6 +28,11 @@ mod jazzy;
 #[cfg(feature = "jazzy")]
 pub use jazzy::*;
 
+#[cfg(feature = "lyrical")]
+mod lyrical;
+#[cfg(feature = "lyrical")]
+pub use lyrical::*;
+
 use self::builtin_interfaces::UnsafeTime;
 use crate::rcl;
 use std::{ffi::CString, fmt::Display, intrinsics::transmute};
